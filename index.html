@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>Senior Farewell Celebration</title>
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <!-- Firebase Database -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB8kK1eLnVpgWOJmQeQKHGQBvKxj0nQZQE",
+            authDomain: "senior-farewell-website.firebaseapp.com",
+            databaseURL: "https://senior-farewell-website-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "senior-farewell-website",
+            storageBucket: "senior-farewell-website.appspot.com",
+            messagingSenderId: "123456789012",
+            appId: "1:123456789012:web:abc123def456"
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Enable logging to debug issues
+        firebase.database.enableLogging(true);
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50C878;
+            --accent-color: #FFD700;
+            --background-color: #1a1a2e;
+            --text-color: #ffffff;
+            --glass-background: rgba(255, 255, 255, 0.1);
+            --max-width: 1200px;
+            --mobile-padding: 1rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--background-color), #2a2a4e);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Fireworks Canvas */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Content Container */
+        #content-container {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader {
+            border: 10px solid rgba(255, 255, 255, 0.3);
+            border-top: 10px solid var(--accent-color);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Welcome Container */
+        #welcome-container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .animated-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--accent-color), #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 2s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+        }
+
+        /* Glass Effect */
+        .glass-effect {
+            background: var(--glass-background);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 2rem;
+            margin: 2rem 0;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-effect:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Event Details */
+        #invitation-section {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .detail-item i {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        /* Buttons */
+        .glow-effect {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-effect:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .glow-effect:hover:before {
+            opacity: 1;
+            transform: rotate(45deg) translateY(-50%);
+        }
+
+        .glow-effect:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Message Board */
+        #message-input {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 1rem;
+            padding: 15px;
+            border-radius: 10px;
+            resize: none;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #message-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* RSVP Section */
+        #rsvp-section {
+            margin: 1rem auto;
+            max-width: 800px;
+        }
+
+        .counter-section {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .counter-item {
+            text-align: center;
+        }
+
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            display: block;
+        }
+
+        .counter-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        #rsvp-list {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .rsvp-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .rsvp-item:hover {
+            transform: translateX(5px);
+        }
+
+        .rsvp-item.attending {
+            border-left: 4px solid #50C878;
+        }
+
+        .rsvp-item.not-attending {
+            border-left: 4px solid #FF6B6B;
+        }
+
+        .rsvp-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .rsvp-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .attending .status-indicator {
+            background-color: #50C878;
+        }
+
+        .not-attending .status-indicator {
+            background-color: #FF6B6B;
+        }
+
+        .rsvp-time {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.5rem;
+        }
+
+        /* Counter Animations */
+        @keyframes numberChange {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+                color: var(--accent-color);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .number-changed {
+            animation: numberChange 0.5s ease-out;
+        }
+
+        .no-rsvp-message {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        /* Countdown Timer */
+        #countdown-section {
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+        }
+
+        #countdown-container {
+            display: none;
+        }
+
+        .countdown-item {
+            display: none;
+        }
+
+        .countdown-separator {
+            display: none;
+        }
+
+        /* Mobile Countdown Styles */
+        @media (max-width: 768px) {
+            #countdown-container {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 2rem 1rem;
+                margin: 1rem;
+                border-radius: 15px;
+            }
+
+            .countdown-item {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                padding: 0.8rem;
+                gap: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 12px;
+            }
+
+            .number {
+                font-size: 3.2rem;
+                margin-bottom: 0;
+                min-width: 100px;
+            }
+
+            .label {
+                font-size: 1.2rem;
+                text-align: left;
+                min-width: 80px;
+            }
+
+            .countdown-separator {
+                display: none;
+            }
+        }
+
+        /* Small Mobile Countdown Styles */
+        @media (max-width: 480px) {
+            #countdown-container {
+                padding: 1.5rem 1rem;
+            }
+
+            .countdown-item {
+                padding: 0.7rem;
+            }
+
+            .number {
+                font-size: 2.8rem;
+                min-width: 80px;
+            }
+
+            .label {
+                font-size: 1.1rem;
+                min-width: 70px;
+            }
+        }
+
+        /* Attendance Counter Styles */
+        #attendance-counter {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .counter-item {
+            text-align: center;
+            padding: 1rem;
+            flex: 1;
+        }
+
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .counter-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Attendance Counter */
+        @media (max-width: 768px) {
+            #attendance-counter {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .counter-item {
+                width: 100%;
+                padding: 0.8rem;
+            }
+
+            .counter-number {
+                font-size: 1.8rem;
+            }
+
+            .counter-label {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Small Mobile Attendance Counter */
+        @media (max-width: 480px) {
+            #attendance-counter {
+                gap: 0.8rem;
+                padding: 0.8rem;
+            }
+
+            .counter-item {
+                flex: 1 1 100%;
+                padding: 0.8rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+            }
+
+            .counter-number {
+                font-size: 1.6rem;
+            }
+
+            .counter-label {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Enhanced Message Board */
+        .message-input-container {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+        }
+
+        .message-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .control-button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .control-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        #message-board-container {
+            display: grid;
+            gap: 0.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 0.75rem;
+        }
+
+        .message-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .message-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            white-space: pre-wrap;
+        }
+
+        .message-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .like-button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .like-button:hover {
+            color: #ff4d6d;
+            background: rgba(255, 77, 109, 0.1);
+        }
+
+        .like-button i {
+            transition: transform 0.3s ease;
+        }
+
+        .like-button:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Message Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes flipIn {
+            0% { transform: perspective(400px) rotateX(90deg); opacity: 0; }
+            40% { transform: perspective(400px) rotateX(-20deg); }
+            70% { transform: perspective(400px) rotateX(10deg); }
+            100% { transform: perspective(400px) rotateX(0deg); opacity: 1; }
+        }
+
+        .fadeIn { animation: fadeIn 0.5s ease-out; }
+        .slideIn { animation: slideIn 0.5s ease-out; }
+        .bounceIn { animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        .flipIn { animation: flipIn 0.8s ease-out; }
+
+        /* Quotes */
+        #quote-container {
+            margin: 2rem auto;
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quote-content {
+            text-align: center;
+            position: absolute;
+            width: 100%;
+            transition: all 0.5s ease;
+            padding: 0 1rem;
+        }
+
+        .quote-text {
+            font-size: 1.6rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .quote-text::before,
+        .quote-text::after {
+            content: '"';
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            position: absolute;
+            opacity: 0.8;
+        }
+
+        .quote-text::before {
+            left: -1.5rem;
+            top: -0.5rem;
+        }
+
+        .quote-text::after {
+            right: -1.5rem;
+            bottom: -1rem;
+        }
+
+        .quote-author {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .quote-author::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 1px;
+            background: var(--accent-color);
+            left: -40px;
+            top: 50%;
+            opacity: 0.6;
+        }
+
+        .quote-author::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 1px;
+            background: var(--accent-color);
+            right: -40px;
+            top: 50%;
+            opacity: 0.6;
+        }
+
+        /* Quote Animations */
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutLeft {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+        }
+
+        .slide-in {
+            animation: slideInRight 0.5s ease forwards;
+        }
+
+        .slide-out {
+            animation: slideOutLeft 0.5s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .animated-title {
+                font-size: 1.8rem;
+                margin: 1rem 0;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            #countdown-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .number {
+                font-size: 2rem;
+            }
+
+            .label {
+                font-size: 0.9rem;
+            }
+                
+            #event-details {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .detail-item {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .detail-item i {
+                font-size: 1.2rem;
+                margin-right: 0.5rem;
+            }
+
+            #rsvp-section, #message-board {
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+            .rsvp-form {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .rsvp-form input,
+            .rsvp-form select,
+            .rsvp-form button {
+                width: 100%;
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+
+            #attendance-counter {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .counter-item {
+                width: 100%;
+                padding: 0.8rem;
+            }
+
+            .counter-number {
+                font-size: 1.8rem;
+            }
+
+            .counter-label {
+                font-size: 0.9rem;
+            }
+
+            #rsvp-list {
+                gap: 0.8rem;
+                padding: 0.5rem;
+            }
+
+            .rsvp-item {
+                padding: 0.8rem;
+            }
+
+            .message-input-container {
+                padding: 0.8rem;
+            }
+
+            #message-input {
+                padding: 0.8rem;
+                font-size: 1rem;
+                min-height: 80px;
+            }
+
+            .message-controls {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .message-controls button {
+                width: 100%;
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+
+            #message-board-container {
+                gap: 0.8rem;
+                padding: 0.8rem;
+            }
+
+            .message-item {
+                padding: 0.8rem;
+            }
+
+            .message-content {
+                font-size: 0.95rem;
+            }
+
+            .message-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .message-timestamp {
+                font-size: 0.8rem;
+            }
+
+            #quote-container {
+                padding: 1.5rem 1rem;
+                margin: 1rem;
+            }
+
+            .quote-text {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .quote-text::before,
+            .quote-text::after {
+                font-size: 2rem;
+            }
+
+            .quote-author {
+                font-size: 1rem;
+            }
+
+            .quote-author::before,
+            .quote-author::after {
+                width: 20px;
+                left: -25px;
+                right: -25px;
+            }
+        }
+
+        /* Additional mobile optimizations for very small screens */
+        @media (max-width: 480px) {
+            .animated-title {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            #countdown-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.8rem;
+            }
+
+            .number {
+                font-size: 1.8rem;
+            }
+
+            .label {
+                font-size: 0.8rem;
+            }
+
+            .glass-effect {
+                padding: 0.8rem;
+                margin: 0.8rem 0;
+            }
+
+            .counter-number {
+                font-size: 1.5rem;
+            }
+
+            .counter-label {
+                font-size: 0.8rem;
+            }
+
+            .message-content {
+                font-size: 0.9rem;
+            }
+
+            .quote-text {
+                font-size: 1.1rem;
+            }
+
+            .quote-author {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Fix for iOS input zoom */
+        @media screen and (max-width: 768px) {
+            input[type="text"],
+            input[type="email"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Fix for iOS momentum scrolling */
+        .scrollable {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Improve touch targets */
+        @media (hover: none) and (pointer: coarse) {
+            button,
+            .like-button,
+            input[type="submit"] {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+
+        /* Base styles */
+        :root {
+            --max-width: 1200px;
+            --mobile-padding: 1rem;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Container improvements */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--mobile-padding);
+            box-sizing: border-box;
+        }
+
+        /* Form improvements */
+        input, select, textarea, button {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border-radius: 8px;
+        }
+
+        /* Touch improvements */
+        button, 
+        .like-button,
+        input[type="submit"] {
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        /* Mobile-first padding and margins */
+        .section {
+            padding: 1.5rem var(--mobile-padding);
+            margin: 1rem 0;
+        }
+
+        /* Improved mobile scrolling */
+        #message-board-container,
+        #rsvp-list {
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+        }
+
+        /* Mobile-friendly scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        /* Prevent text selection on interactive elements */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Active state for mobile */
+        @media (hover: none) {
+            .button:active,
+            .like-button:active {
+                transform: scale(0.95);
+            }
+        }
+
+        /* Fix iOS input styles */
+        @supports (-webkit-touch-callout: none) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Responsive spacing adjustments */
+        @media (max-width: 768px) {
+            :root {
+                --mobile-padding: 0.8rem;
+            }
+
+            .section {
+                padding: 1rem var(--mobile-padding);
+                margin: 0.8rem 0;
+            }
+
+            .glass-effect {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+
+            #message-input {
+                min-height: 60px;
+                max-height: 150px;
+            }
+
+            .message-controls {
+                position: sticky;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.8);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                padding: 0.8rem;
+                z-index: 100;
+            }
+        }
+
+        /* Quote Styles */
+        .quote-container {
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .quote {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            text-align: center;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-align: right;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Message Board Styles */
+        .message-board {
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .message-content {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .message-author {
+            font-size: 1rem;
+            color: var(--accent-color);
+            text-align: right;
+            font-style: italic;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .section {
+                padding: 2rem 1.5rem;
+                margin: 1.5rem 1rem;
+                border-radius: 15px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .quote-container {
+                padding: 1.5rem;
+                margin: 1.5rem 1rem;
+                border-radius: 15px;
+            }
+
+            .quote {
+                font-size: 1.6rem;
+                line-height: 1.5;
+                margin-bottom: 1rem;
+            }
+
+            .quote-author {
+                font-size: 1.1rem;
+            }
+
+            .message-board {
+                padding: 1.5rem;
+                margin: 1.5rem 1rem;
+                border-radius: 15px;
+            }
+
+            .message {
+                padding: 1.2rem;
+                margin-bottom: 1.2rem;
+                border-radius: 12px;
+            }
+
+            .message-content {
+                font-size: 1.1rem;
+                line-height: 1.5;
+            }
+        }
+
+        /* Small Mobile Styles */
+        @media (max-width: 480px) {
+            .section {
+                padding: 1.5rem 1rem;
+                margin: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .quote-container {
+                padding: 1.2rem;
+                margin: 1rem;
+            }
+
+            .quote {
+                font-size: 1.4rem;
+                line-height: 1.4;
+            }
+
+            .quote-author {
+                font-size: 1rem;
+            }
+
+            .message-board {
+                padding: 1.2rem;
+                margin: 1rem;
+            }
+
+            .message {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .message-content {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+        }
+
+        /* RSVP Form Styles */
+        .rsvp-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--text-color);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(var(--accent-color-rgb), 0.2);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-color-dark);
+        }
+
+        /* Mobile Form Styles */
+        @media (max-width: 768px) {
+            .rsvp-form {
+                margin: 1.5rem 1rem;
+                padding: 1.5rem;
+            }
+
+            .form-label {
+                font-size: 1.1rem;
+            }
+
+            .form-input {
+                padding: 0.9rem;
+                font-size: 1rem;
+            }
+
+            .submit-btn {
+                padding: 0.9rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Coming Soon Styles */
+        .coming-soon {
+            text-align: center;
+            padding: 2rem;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .announcement {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .announcement i {
+            font-size: 3rem;
+            color: var(--accent-color);
+        }
+
+        .announcement h3 {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin: 0;
+        }
+
+        .announcement p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin: 0;
+            max-width: 600px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p>Preparing our Farewell Memories...</p>
+    </div>
+
+    <div id="content-container">
+        <div id="welcome-container">
+            <h1 class="animated-title">A Heartfelt Farewell to Our Beloved Seniors</h1>
+            <div class="subtitle">Class of 2025</div>
+            <div id="quote-container" class="glass-effect">
+                <!-- Quotes will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div id="countdown-section" class="glass-effect">
+            <h2 class="section-title">Event Status</h2>
+            <div id="coming-soon-message" class="coming-soon">
+                <div class="announcement">
+                    <i class="fa-solid fa-alarm-clock"></i>
+                    <h3>It's Not Over Yet, It Never Is</h3>
+                    <p>Don't Cry Because It's Over, Smile Because It Happened :)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="invitation-section" class="glass-effect">
+            <h2>What Happened On This Memorable Day</h2>
+            <div id="event-details">
+                <div class="detail-item">
+                    <i class="fas fa-calendar"></i>
+                    <p>The Day May Have Ended But Not Our Memories</p>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-clock"></i>
+                    <p>2:00 PM</p>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>School Auditorium</p>
+                </div>
+            </div>
+            
+            <div id="attendance-counter" class="counter-section glass-effect">
+                <!-- Attendance numbers will be populated by JavaScript -->
+            </div>
+
+            <button id="rsvp-button" class="glow-effect">RSVP Now</button>
+        </div>
+
+        <div id="rsvp-section" class="glass-effect">
+            <h2>Who Came?</h2>
+            <div id="rsvp-list">
+                <!-- RSVP list will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div id="message-board" class="glass-effect">
+            <h2>Messages for Our Seniors</h2>
+            <div class="message-input-container glass-effect">
+                <textarea id="message-input" placeholder="Write your heartfelt message here... (Shift + Enter for new line)" class="glass-effect"></textarea>
+                <div class="message-controls">
+                    <button id="submit-message" class="glow-effect">Send Message</button>
+                </div>
+            </div>
+            <div id="message-board-container">
+                <!-- Messages will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        class Firework {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.particles = [];
+                this.fireworks = [];
+                this.running = true;
+                
+                // Set canvas size
+                this.resizeCanvas();
+                window.addEventListener('resize', () => this.resizeCanvas());
+                
+                // Start the animation
+                this.animate();
+            }
+
+            resizeCanvas() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            createFirework(x, y, targetX, targetY) {
+                this.fireworks.push({
+                    x,
+                    y,
+                    targetX,
+                    targetY,
+                    velocity: 15,
+                    angle: Math.atan2(targetY - y, targetX - x),
+                    hue: Math.random() * 360,
+                    brightness: Math.random() * 30 + 70,
+                    alpha: 1
+                });
+            }
+
+            createParticles(x, y, hue) {
+                const particleCount = 50;
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (Math.PI * 2 * i) / particleCount;
+                    const speed = Math.random() * 5 + 5;
+                    this.particles.push({
+                        x,
+                        y,
+                        velocity: speed,
+                        angle,
+                        hue,
+                        brightness: Math.random() * 30 + 70,
+                        alpha: 1,
+                        decay: Math.random() * 0.01 + 0.015
+                    });
+                }
+            }
+
+            animate() {
+                if (!this.running) return;
+
+                // Clear canvas with fade effect
+                this.ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+                // Update and draw fireworks
+                for (let i = this.fireworks.length - 1; i >= 0; i--) {
+                    const firework = this.fireworks[i];
+                    
+                    // Move firework
+                    firework.x += Math.cos(firework.angle) * firework.velocity;
+                    firework.y += Math.sin(firework.angle) * firework.velocity;
+                    firework.alpha *= 0.99;
+
+                    // Draw firework
+                    this.ctx.beginPath();
+                    this.ctx.arc(firework.x, firework.y, 2, 0, Math.PI * 2);
+                    this.ctx.fillStyle = `hsla(${firework.hue}, 100%, ${firework.brightness}%, ${firework.alpha})`;
+                    this.ctx.fill();
+
+                    // Check if firework should explode
+                    const distance = Math.hypot(firework.targetX - firework.x, firework.targetY - firework.y);
+                    if (distance < firework.velocity || firework.alpha < 0.1) {
+                        this.createParticles(firework.x, firework.y, firework.hue);
+                        this.fireworks.splice(i, 1);
+                    }
+                }
+
+                // Update and draw particles
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    const particle = this.particles[i];
+                    
+                    // Move particle
+                    particle.x += Math.cos(particle.angle) * particle.velocity;
+                    particle.y += Math.sin(particle.angle) * particle.velocity + 0.5; // Add gravity
+                    particle.velocity *= 0.99;
+                    particle.alpha -= particle.decay;
+
+                    // Draw particle
+                    this.ctx.beginPath();
+                    this.ctx.arc(particle.x, particle.y, 1, 0, Math.PI * 2);
+                    this.ctx.fillStyle = `hsla(${particle.hue}, 100%, ${particle.brightness}%, ${particle.alpha})`;
+                    this.ctx.fill();
+
+                    // Remove faded particles
+                    if (particle.alpha <= 0) {
+                        this.particles.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(() => this.animate());
+            }
+
+            launch(count = 1) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const startX = Math.random() * this.canvas.width;
+                        const startY = this.canvas.height;
+                        const targetX = startX + (Math.random() - 0.5) * 200;
+                        const targetY = this.canvas.height * 0.2 + Math.random() * this.canvas.height * 0.3;
+                        this.createFirework(startX, startY, targetX, targetY);
+                    }, i * 200);
+                }
+            }
+
+            stop() {
+                this.running = false;
+            }
+        }
+
+        // Initialize fireworks when the page loads
+        let fireworksInstance;
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('fireworks-canvas');
+            fireworksInstance = new Firework(canvas);
+            
+            // Launch random fireworks periodically
+            setInterval(() => {
+                if (Math.random() < 0.3) { // 30% chance every 3 seconds
+                    fireworksInstance.launch(Math.floor(Math.random() * 3) + 1);
+                }
+            }, 3000);
+
+            // Hide loading screen once everything is initialized
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }
+        });
+
+        class FloatingText {
+            constructor(scene, text, position) {
+                const loader = new THREE.FontLoader();
+                this.scene = scene;
+                this.position = position;
+                
+                loader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
+                    const geometry = new THREE.TextGeometry(text, {
+                        font: font,
+                        size: 0.3,
+                        height: 0.05
+                    });
+                    
+                    const material = new THREE.MeshPhongMaterial({ 
+                        color: 0xffd700,
+                        emissive: 0x444444
+                    });
+                    
+                    this.mesh = new THREE.Mesh(geometry, material);
+                    this.mesh.position.copy(position);
+                    this.scene.add(this.mesh);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        this.scene.remove(this.mesh);
+                    }, 3000);
+                });
+            }
+
+            update() {
+                if (this.mesh) {
+                    this.mesh.position.y += 0.01;
+                    this.mesh.rotation.y += 0.02;
+                }
+            }
+        }
+
+        class ConfettiEffect {
+            constructor(scene, position) {
+                this.scene = scene;
+                this.particles = [];
+                this.position = position;
+                this.createConfetti();
+            }
+
+            createConfetti() {
+                const particleCount = 200;
+                const colors = [0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff00ff, 0x00ffff];
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const geometry = new THREE.PlaneGeometry(0.05, 0.05);
+                    const material = new THREE.MeshPhongMaterial({
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        side: THREE.DoubleSide
+                    });
+                    
+                    const particle = new THREE.Mesh(geometry, material);
+                    particle.position.copy(this.position);
+                    particle.rotation.set(
+                        Math.random() * Math.PI,
+                        Math.random() * Math.PI,
+                        Math.random() * Math.PI
+                    );
+                    
+                    particle.velocity = new THREE.Vector3(
+                        (Math.random() - 0.5) * 1.5,
+                        Math.random() * 2 + 1,
+                        (Math.random() - 0.5) * 1.5
+                    );
+                    
+                    this.particles.push(particle);
+                    this.scene.add(particle);
+                }
+
+                // Remove particles after animation
+                setTimeout(() => {
+                    this.particles.forEach(particle => {
+                        this.scene.remove(particle);
+                    });
+                }, 3000);
+            }
+
+            update() {
+                this.particles.forEach(particle => {
+                    particle.position.add(particle.velocity.multiplyScalar(0.98));
+                    particle.velocity.y -= 0.05;
+                    particle.rotation.x += 0.1;
+                    particle.rotation.y += 0.1;
+                });
+            }
+        }
+
+    </script>
+    <script>
+        class RSVPManager {
+            constructor() {
+                this.rsvpList = [];
+                this.db = firebase.database();
+                this.rsvpRef = this.db.ref('rsvps');
+                this.initializeRSVPs();
+                console.log('RSVPManager initialized'); // Debug log
+            }
+
+            initializeRSVPs() {
+                console.log('Initializing RSVPs...'); // Debug log
+                this.rsvpRef.on('value', (snapshot) => {
+                    console.log('RSVP data received:', snapshot.val()); // Debug log
+                    const data = snapshot.val();
+                    this.rsvpList = data ? Object.values(data) : [];
+                    this.updateRSVPDisplay();
+                    this.updateAttendanceCounter();
+                }, (error) => {
+                    console.error('Firebase error:', error); // Error log
+                });
+            }
+
+            addRSVP(name, email, attendance) {
+                console.log('Adding RSVP:', { name, email, attendance }); // Debug log
+                const rsvp = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    attendance,
+                    timestamp: new Date().toLocaleString()
+                };
+                
+                this.rsvpRef.child(rsvp.id).set(rsvp)
+                    .then(() => {
+                        console.log('RSVP added successfully'); // Debug log
+                    })
+                    .catch((error) => {
+                        console.error('Error adding RSVP:', error); // Error log
+                    });
+            }
+
+            updateRSVPDisplay() {
+                const rsvpContainer = document.getElementById('rsvp-list');
+                if (!rsvpContainer) return;
+
+                rsvpContainer.innerHTML = '';
+                
+                // Sort RSVPs by attendance (attending first) and then by timestamp (newest first)
+                const sortedRSVPs = [...this.rsvpList].sort((a, b) => {
+                    if (a.attendance === b.attendance) {
+                        return new Date(b.timestamp) - new Date(a.timestamp);
+                    }
+                    return b.attendance === 'yes' ? 1 : -1;
+                });
+
+                if (sortedRSVPs.length === 0) {
+                    rsvpContainer.innerHTML = `
+                        <div class="no-rsvp-message">
+                            No RSVPs yet. Be the first to respond!
+                        </div>
+                    `;
+                    return;
+                }
+
+                sortedRSVPs.forEach(rsvp => {
+                    const rsvpElement = document.createElement('div');
+                    rsvpElement.className = `rsvp-item ${rsvp.attendance === 'yes' ? 'attending' : 'not-attending'} glass-effect`;
+                    rsvpElement.innerHTML = `
+                        <div class="rsvp-name">${rsvp.name}</div>
+                        <div class="rsvp-status">
+                            <span class="status-indicator"></span>
+                            ${rsvp.attendance === 'yes' ? 'Attending' : 'Not Attending'}
+                        </div>
+                        <div class="rsvp-time">RSVP'd at ${rsvp.timestamp}</div>
+                    `;
+                    rsvpContainer.appendChild(rsvpElement);
+                });
+            }
+
+            updateAttendanceCounter() {
+                const counterElement = document.getElementById('attendance-counter');
+                if (!counterElement) return;
+
+                const attendingCount = this.rsvpList.filter(rsvp => rsvp.attendance === 'yes').length;
+                const notAttendingCount = this.rsvpList.filter(rsvp => rsvp.attendance === 'no').length;
+                
+                counterElement.innerHTML = `
+                    <div class="counter-item">
+                        <span class="counter-number">${attendingCount}</span>
+                        <span class="counter-label">Attending</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number">${notAttendingCount}</span>
+                        <span class="counter-label">Can't Make It</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number">${this.rsvpList.length}</span>
+                        <span class="counter-label">Total Responses</span>
+                    </div>
+                `;
+
+                // Add animation class to numbers when they change
+                const numbers = counterElement.querySelectorAll('.counter-number');
+                numbers.forEach(number => {
+                    number.classList.add('number-changed');
+                    setTimeout(() => number.classList.remove('number-changed'), 500);
+                });
+            }
+        }
+
+        // Create global instance
+        window.rsvpManager = new RSVPManager();
+
+
+    </script>
+    <script>
+        class MessageBoard {
+            constructor() {
+                this.messages = [];
+                this.db = firebase.database();
+                this.messagesRef = this.db.ref('messages');
+                this.initializeBoard();
+            }
+
+            initializeBoard() {
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => {
+                        this.setupEventListeners();
+                    });
+                } else {
+                    this.setupEventListeners();
+                }
+
+                // Listen for changes in the database
+                this.messagesRef.on('value', (snapshot) => {
+                    const data = snapshot.val();
+                    this.messages = data ? Object.values(data) : [];
+                    this.displayMessages();
+                });
+            }
+
+            setupEventListeners() {
+                const submitButton = document.getElementById('submit-message');
+                const messageInput = document.getElementById('message-input');
+
+                if (submitButton && messageInput) {
+                    submitButton.addEventListener('click', () => {
+                        const message = messageInput.value.trim();
+                        if (message) {
+                            this.submitMessage(message);
+                            messageInput.value = '';
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: 'Please write a message before sending!'
+                            });
+                        }
+                    });
+
+                    messageInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            submitButton.click();
+                        }
+                    });
+                }
+            }
+
+            submitMessage(message) {
+                // Generate a unique identifier for the sender
+                const senderId = Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
+                
+                const newMessage = {
+                    id: Date.now(),
+                    content: message,
+                    timestamp: new Date().toLocaleString(),
+                    likes: 0,
+                    animation: this.getRandomAnimation(),
+                    senderId: senderId, // Add sender ID to the message
+                    senderInfo: {
+                        browser: navigator.userAgent,
+                        time: new Date().toISOString()
+                    }
+                };
+
+                // Add to Firebase
+                this.messagesRef.child(newMessage.id).set(newMessage);
+
+                // Store the senderId in localStorage for this user
+                localStorage.setItem('lastSenderId', senderId);
+
+                // Trigger fireworks
+                if (window.fireworksInstance) {
+                    window.fireworksInstance.launch(3);
+                }
+
+                // Show success message
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Message Sent!',
+                    text: 'Your message has been added to the board.',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            }
+
+            likeMessage(id) {
+                const messageRef = this.messagesRef.child(id);
+                messageRef.once('value').then((snapshot) => {
+                    const message = snapshot.val();
+                    if (message) {
+                        messageRef.update({
+                            likes: (message.likes || 0) + 1
+                        });
+                        
+                        // Trigger a small firework for likes
+                        if (window.fireworksInstance) {
+                            window.fireworksInstance.launch(1);
+                        }
+                    }
+                });
+            }
+
+            displayMessages() {
+                const container = document.getElementById('message-board-container');
+                if (!container) return;
+
+                const currentSenderId = localStorage.getItem('lastSenderId');
+                
+                container.innerHTML = this.messages
+                    .sort((a, b) => b.id - a.id)
+                    .map(message => `
+                        <div class="message-item glass-effect ${message.animation}">
+                            <div class="message-content">${this.formatMessage(message.content)}</div>
+                            <div class="message-footer">
+                                <span class="message-timestamp">${message.timestamp}</span>
+                                <button class="like-button" onclick="window.messageBoard.likeMessage('${message.id}')">
+                                    <i class="fas fa-heart"></i>
+                                    <span>${message.likes || 0}</span>
+                                </button>
+                                ${message.senderId === currentSenderId ? 
+                                    '<span style="color: var(--accent-color); font-size: 0.8em;">(Your message)</span>' : 
+                                    ''}
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
+            formatMessage(content) {
+                // Convert URLs to clickable links
+                content = content.replace(
+                    /(https?:\/\/[^\s]+)/g,
+                    '<a href="$1" target="_blank">$1</a>'
+                );
+                
+                // Convert emojis
+                content = content.replace(/:\)|😊/g, '😊')
+                                .replace(/:\(|😢/g, '😢')
+                                .replace(/<3|❤️/g, '❤️');
+                
+                return content;
+            }
+
+            getRandomAnimation() {
+                const animations = ['fadeIn', 'slideIn', 'bounceIn', 'flipIn'];
+                return animations[Math.floor(Math.random() * animations.length)];
+            }
+        }
+
+        // Create global instance
+        window.messageBoard = new MessageBoard();
+        window.messageBoard.displayMessages();
+
+    </script>
+    <script>
+        class QuotesManager {
+            constructor() {
+                this.quotes = [
+                    {
+                        text: "The future belongs to those who believe in the beauty of their dreams.",
+                        author: "Eleanor Roosevelt"
+                    },
+                    {
+                        text: "What feels like the end is often the beginning.",
+                        author: "Unknown"
+                    },
+                    {
+                        text: "Every new beginning comes from some other beginning's end.",
+                        author: "Seneca"
+                    },
+                    {
+                        text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+                        author: "Winston Churchill"
+                    },
+                    {
+                        text: "The best way to predict your future is to create it.",
+                        author: "Abraham Lincoln"
+                    },
+                    {
+                        text: "Life is either a daring adventure or nothing at all.",
+                        author: "Helen Keller"
+                    },
+                    {
+                        text: "Yesterday is history, tomorrow is a mystery, but today is a gift. That's why we call it the present.",
+                        author: "Eleanor Roosevelt"
+                    },
+                    {
+                        text: "Adventure awaits. Go forth and conquer.",
+                        author: "Unknown"
+                    },
+                    {
+                        text: "Your education is a dress rehearsal for a life that is yours to lead.",
+                        author: "Nora Ephron"
+                    },
+                    {
+                        text: "The only impossible journey is the one you never begin.",
+                        author: "Tony Robbins"
+                    },
+                    {
+                        text: "Take pride in how far you've come and have faith in how far you can go.",
+                        author: "Christian Larson"
+                    },
+                    {
+                        text: "The roots of education are bitter, but the fruit is sweet.",
+                        author: "Aristotle"
+                    },
+                    {
+                        text: "Dream big, work hard, stay focused, and surround yourself with good people.",
+                        author: "Unknown"
+                    },
+                    {
+                        text: "The beautiful thing about learning is that no one can take it away from you.",
+                        author: "B.B. King"
+                    },
+                    {
+                        text: "Today is where your book begins, the rest is still unwritten.",
+                        author: "Natasha Bedingfield"
+                    }
+                ];
+                
+                this.currentIndex = -1;
+                this.initializeQuotes();
+            }
+
+            initializeQuotes() {
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => {
+                        this.setupQuotes();
+                    });
+                } else {
+                    this.setupQuotes();
+                }
+            }
+
+            setupQuotes() {
+                // Show first quote immediately
+                this.showNextQuote();
+
+                // Change quote every 10 seconds
+                setInterval(() => {
+                    this.showNextQuote();
+                }, 10000);
+            }
+
+            showNextQuote() {
+                this.currentIndex = (this.currentIndex + 1) % this.quotes.length;
+                const quote = this.quotes[this.currentIndex];
+                
+                const quoteContainer = document.getElementById('quote-container');
+                if (!quoteContainer) return;
+
+                // Create new quote elements
+                const newQuoteContent = document.createElement('div');
+                newQuoteContent.className = 'quote-content slide-in';
+                newQuoteContent.innerHTML = `
+                    <p class="quote-text">"${quote.text}"</p>
+                    <p class="quote-author">- ${quote.author}</p>
+                `;
+
+                // Remove old quote with animation
+                const oldQuoteContent = quoteContainer.querySelector('.quote-content');
+                if (oldQuoteContent) {
+                    oldQuoteContent.classList.add('slide-out');
+                    setTimeout(() => {
+                        oldQuoteContent.remove();
+                        quoteContainer.appendChild(newQuoteContent);
+                    }, 500);
+                } else {
+                    quoteContainer.appendChild(newQuoteContent);
+                }
+            }
+
+            getRandomQuote() {
+                const randomIndex = Math.floor(Math.random() * this.quotes.length);
+                return this.quotes[randomIndex];
+            }
+        }
+
+        // Create global instance
+        window.quotesManager = new QuotesManager();
+
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rsvpButton = document.getElementById('rsvp-button');
+
+            // RSVP Button Interaction
+            rsvpButton.addEventListener('click', () => {
+                // Launch multiple fireworks
+                fireworksInstance.launch(3);
+                
+                Swal.fire({
+                    title: 'RSVP for Farewell',
+                    html: `
+                        <input type="text" id="name" class="swal2-input" placeholder="Your Name">
+                        <input type="email" id="email" class="swal2-input" placeholder="Your Email">
+                        <select id="attendance" class="swal2-input">
+                            <option value="">Will you attend?</option>
+                            <option value="yes">Yes, I'll be there!</option>
+                            <option value="no">Sorry, can't make it</option>
+                        </select>
+                    `,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    confirmButtonText: 'Submit RSVP',
+                    cancelButtonText: 'Cancel',
+                    preConfirm: () => {
+                        const name = document.getElementById('name').value;
+                        const email = document.getElementById('email').value;
+                        const attendance = document.getElementById('attendance').value;
+
+                        if (!name || !email || !attendance) {
+                            Swal.showValidationMessage('Please fill in all fields');
+                            return false;
+                        }
+
+                        if (!email.includes('@')) {
+                            Swal.showValidationMessage('Please enter a valid email address');
+                            return false;
+                        }
+
+                        return { name, email, attendance };
+                    }
+                }).then((result) => {
+                    if (result.value) {
+                        // Add RSVP to manager
+                        window.rsvpManager.addRSVP(
+                            result.value.name,
+                            result.value.email,
+                            result.value.attendance
+                        );
+
+                        if (result.value.attendance === 'yes') {
+                            // Launch celebration fireworks
+                            for (let i = 0; i < 5; i++) {
+                                setTimeout(() => fireworksInstance.launch(2), i * 300);
+                            }
+                        }
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Thank You!',
+                            text: `${result.value.name}, your RSVP has been recorded.`,
+                            footer: result.value.attendance === 'yes' 
+                                ? "We can't wait to see you at the farewell!"
+                                : "We'll miss you at the farewell."
+                        });
+                    }
+                });
+            });
+
+            // Add hover effects to buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    button.style.transform = 'scale(1.1)';
+                    button.style.transition = 'transform 0.3s ease';
+                    // Launch a single firework on hover
+                    if (Math.random() < 0.3) {
+                        fireworksInstance.launch(1);
+                    }
+                });
+                button.addEventListener('mouseleave', () => {
+                    button.style.transform = 'scale(1)';
+                });
+            });
+
+            // Add periodic fireworks
+            setInterval(() => {
+                if (Math.random() < 0.3) { // 30% chance every 5 seconds
+                    fireworksInstance.launch(1);
+                }
+            }, 5000);
+
+            // Optional: Add sweet alert library for nice popups
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11';
+            document.head.appendChild(script);
+        });
+
+    </script>
+</body>
+</html>
